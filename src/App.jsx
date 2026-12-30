@@ -1,14 +1,11 @@
-import { useState } from 'react'
 import './App.css'
-import DailyList from "./_Features/Daily/DailyList.jsx";
-import DailyForm from "./_Features/Daily/DailyForm.jsx";
+import DailyPage from "./_Features/Daily/DailyPage.jsx";
 
 function App() {
 
   return (
     <>
-        <DailyForm />
-      <DailyList />
+        <DailyPage />
     </>
   )
 }
