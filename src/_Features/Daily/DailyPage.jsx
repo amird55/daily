@@ -9,12 +9,21 @@ function DailyPage(props) {
         {date: '2023-01-03', score: 9, goodThing: 'היום הלכתי לטיול עם משפחה'},
         {date: '2023-01-04', score: 10, goodThing: 'היום הלכתי לטיול עם חברתי ומשפחה'},
     ]);
+    const [showForm, setShowForm] = useState(false);
+    const showAddForm = () => {
+        setShowForm(true);
+    }
+    const hideForm = () => {
+        setShowForm(false);
+    }
     const addDaily = (newDaily) => {
         setDailyList([...dailyList, newDaily]);
+        hideForm();
     }
     return (
         <>
-            <DailyForm saveFunc={addDaily} />
+            {!showForm && <button onClick={showAddForm}>Add</button>}
+            {showForm && <DailyForm saveFunc={addDaily}/>}
             <DailyList dailyList={dailyList} />
         </>
     );
